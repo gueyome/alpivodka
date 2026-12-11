@@ -562,6 +562,10 @@ html.js .hero__content {
   object-position: center center;
 }
 
+.pillar-split--earth .pillar-media img {
+  object-position: center 42%;
+}
+
 .pillar-split--water .pillar-copy {
   background: var(--ink);
 }
