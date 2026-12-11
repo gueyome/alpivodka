@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("alpi-age") === "ok") {
+        document.documentElement.classList.add("age-cleared");
+      }
+      if (localStorage.getItem("alpi-lang") === "en") {
+        document.documentElement.classList.add("lang-pending");
+      }
+    } catch (error) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpi Vodka — Pure.</title>
+  <meta name="description" content="Alpi Vodka, vodka française distillée et embouteillée dans les Alpes. Une cuvée signature, deux habillages : Édition Givrée et Édition Dorée. Contact professionnels : contact@alpivodka.com.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Alpi Vodka — Pure.">
+  <meta property="og:description" content="Alpi Vodka, vodka française distillée et embouteillée dans les Alpes. Une cuvée signature, deux habillages : Édition Givrée et Édition Dorée.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="./assets/img/hero-alpes.png">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" as="image" href="./assets/img/hero-alpes.png">
+  <style>
+    html, body { background: #000; margin: 0; }
+    html.age-cleared .age-gate { display: none; }
+    body.is-locked { overflow: hidden; }
+    html.age-cleared body.is-locked { overflow: auto; }
+    html.lang-pending body { visibility: hidden; }
+  </style>
+  <noscript><style>html.lang-pending body { visibility: visible !important; }</style></noscript>
+</head>
+<body class="is-locked">
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-text" tabindex="-1">
+    <div class="age-gate__panel">
+      <div class="lang" role="group" data-i18n-aria="lang.group" aria-label="Langue">
+        <button type="button" data-set-lang="fr" lang="fr" aria-pressed="true">FR</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="brand-logo">
+        <img src="./assets/img/logo-alpi.png" alt="Alpi Vodka" width="780" height="572">
+      </span>
+      <p class="kicker" data-i18n="age.kicker">Alpi Vodka</p>
+      <div id="age-question">
+        <h2 id="age-title" data-i18n="age.title">Âge légal requis</h2>
+        <p id="age-text" data-i18n="age.text">Ce site présente une boisson alcoolisée. En France, la vente d'alcool est interdite aux moins de 18 ans. Confirmez avoir l'âge légal pour consommer de l'alcool dans votre pays.</p>
+        <div class="age-gate__actions">
+          <button type="button" class="btn btn--solid" id="age-confirm" data-i18n="age.confirm">J'ai l'âge légal</button>
+          <button type="button" class="btn btn--ghost" id="age-decline" data-i18n="age.decline">Je n'ai pas l'âge légal</button>
+        </div>
+      </div>
+      <div id="age-denied" hidden>
+        <h2 id="age-denied-title" data-i18n="age.deniedTitle">Accès non autorisé</h2>
+        <p data-i18n="age.denied">Nous ne pouvons pas vous donner accès à ce site. Revenez lorsque vous aurez l'âge légal pour consommer de l'alcool dans votre pays.</p>
+        <button type="button" class="btn btn--ghost" id="age-back" data-i18n="age.back">Revenir à la question</button>
+      </div>
+      <p class="evin">
+        <span data-i18n="evin.fr">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span>
+        <span class="only-en" data-i18n="evin.en">Alcohol abuse is dangerous to your health. Please drink in moderation.</span>
+      </p>
+      <noscript>
+        <p class="noscript">Activez JavaScript pour confirmer votre âge et afficher le site. Enable JavaScript to confirm your age and view the site.</p>
+      </noscript>
+    </div>
+  </div>
+
+  <div id="page" inert>
+    <script>
+      (function () {
+        if (!document.documentElement.classList.contains("age-cleared")) return;
+        var page = document.getElementById("page");
+        if (page) page.removeAttribute("inert");
+        document.body.classList.remove("is-locked");
+        var gate = document.getElementById("age-gate");
+        if (gate) gate.hidden = true;
+      })();
+    </script>
+    <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a class="brand-logo" href="#top">
+          <img src="./assets/img/logo-alpi.png" alt="Alpi Vodka" width="780" height="572">
+        </a>
+        <nav id="site-nav" class="site-nav" data-i18n-aria="nav.menu" aria-label="Navigation principale">
+          <ul>
+            <li><a href="#piliers" data-i18n="nav.pillars">Piliers</a></li>
+            <li><a href="#bouteilles" data-i18n="nav.bottles">Les Bouteilles</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact Pro</a></li>
+          </ul>
+        </nav>
+        <div class="header-tools">
+          <div class="lang" role="group" data-i18n-aria="lang.group" aria-label="Langue">
+            <button type="button" data-set-lang="fr" lang="fr" aria-pressed="true">FR</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero" id="top">
+        <img class="hero__img" src="./assets/img/hero-alpes.png" alt="" width="1280" height="720" fetchpriority="high">
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="wrap hero__content">
+          <p class="kicker" data-i18n="hero.kicker">Vodka française</p>
+          <span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h1 data-i18n="hero.title">Pure.</h1>
+          <p class="lede" data-i18n="hero.lede">Distillée et embouteillée dans les Alpes françaises. Une cuvée signature, trois piliers.</p>
+          <p class="hero__pillars" data-i18n="hero.pillars">Air · Earth · Water</p>
+          <div class="hero__cta">
+            <a class="btn btn--solid" href="#piliers"><span data-i18n="hero.ctaExplore">Découvrir</span></a>
+            <a class="btn btn--ghost" href="#contact"><span data-i18n="hero.ctaContact">Contact pro</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillars" id="piliers">
+        <div class="wrap chapter reveal">
+          <p class="kicker" data-i18n="pillars.kicker">Les trois piliers</p>
+          <p class="chapter__line" data-i18n="pillars.intro">L'altitude, le territoire, la clarté.</p>
+        </div>
+
+        <article class="pillar-air reveal">
+          <img src="./assets/img/hero-alpes.png" width="1280" height="720" loading="lazy" alt="Sommets enneigés des Alpes dans une lumière dorée, avec la bouteille Alpi posée dans la neige." data-i18n-alt="air.alt">
+          <div class="pillar-air__shade" aria-hidden="true"></div>
+          <div class="pillar-copy">
+            <p class="index">01</p>
+            <h2 data-i18n="air.title">Air.</h2>
+            <p class="quiet" data-i18n="air.text">À cette altitude, l'air est mince, froid, précis. Alpi en a la netteté : une vodka française, claire dès le premier regard.</p>
+          </div>
+        </article>
+
+        <article class="pillar-split pillar-split--earth reveal">
+          <div class="pillar-copy">
+            <p class="index">02</p>
+            <h2 data-i18n="earth.title">Earth.</h2>
+            <p class="quiet" data-i18n="earth.text">Distillée et embouteillée dans les Alpes françaises. Le territoire et le geste tiennent la cuvée : la même, dans chaque bouteille.</p>
+          </div>
+          <div class="pillar-media">
+            <img src="./assets/img/bottle-givree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Givrée, couverte de givre, posée sur un bloc de glace." data-i18n-alt="earth.alt">
+          </div>
+        </article>
+
+        <article class="pillar-split pillar-split--water reveal">
+          <div class="pillar-media">
+            <img src="./assets/img/cocktail-serve.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi givrée à côté d'un verre taillé, d'un glaçon et d'un zeste de citron." data-i18n-alt="water.alt">
+          </div>
+          <div class="pillar-copy">
+            <p class="index">03</p>
+            <h2 data-i18n="water.title">Water.</h2>
+            <p class="quiet" data-i18n="water.text">L'eau des Alpes est froide et claire. Dans le verre, Alpi se boit ainsi : nue, ou dans un cocktail juste.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="editions" id="bouteilles">
+        <div class="wrap">
+          <div class="reveal">
+            <p class="kicker" data-i18n="editions.kicker">Les bouteilles</p>
+            <h2 data-i18n="editions.title">Deux habillages.</h2>
+            <p class="lede" data-i18n="editions.lede">Les deux bouteilles contiennent exactement la même cuvée signature. Seule la robe change, selon le circuit.</p>
+            <ul class="spec-row">
+              <li>70 cl</li>
+              <li data-i18n="editions.abv">40&nbsp;% alc. vol.</li>
+              <li data-i18n="editions.origin">Distillée et embouteillée dans les Alpes françaises</li>
+            </ul>
+            <p class="same-line" data-i18n="editions.same">Même cuvée signature</p>
+          </div>
+          <div class="edition-grid">
+            <article class="edition edition--givree reveal">
+              <figure>
+                <img src="./assets/img/bottle-givree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Givrée sur un bloc de glace." data-i18n-alt="givree.alt">
+              </figure>
+              <div class="edition__body">
+                <p class="kicker" data-i18n="givree.channel">Grande distribution, supermarchés et cavistes</p>
+                <h3 data-i18n="givree.name">Édition Givrée</h3>
+                <p class="quiet" data-i18n="givree.text">Une robe givrée, nette, faite pour le rayon et la cave.</p>
+                <p class="edition__spec" data-i18n="editions.cardSpec">70 cl · 40&nbsp;% alc. vol.</p>
+              </div>
+            </article>
+            <article class="edition edition--doree reveal">
+              <figure>
+                <img src="./assets/img/bottle-doree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Dorée dans un chalet alpin, le soir." data-i18n-alt="doree.alt">
+              </figure>
+              <div class="edition__body">
+                <p class="kicker" data-i18n="doree.channel">Boîtes de nuit, clubs et établissements festifs</p>
+                <h3 data-i18n="doree.name">Édition Dorée</h3>
+                <p class="quiet" data-i18n="doree.text">Une robe dorée, faite pour la nuit.</p>
+                <p class="edition__spec" data-i18n="editions.cardSpec">70 cl · 40&nbsp;% alc. vol.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="wrap contact-grid">
+          <div class="contact-intro reveal">
+            <p class="kicker" data-i18n="contact.kicker">Professionnels</p>
+            <h2 data-i18n="contact.title">Contact pro.</h2>
+            <p class="lede" data-i18n="contact.lede">Distributeurs, grossistes, grande distribution, cavistes, clubs et CHR, concours et presse : écrivez-nous.</p>
+            <div class="email-block">
+              <a class="email-link" href="mailto:contact@alpivodka.com">contact@alpivodka.com</a>
+              <button type="button" class="btn btn--ghost" id="copy-email" data-i18n-aria="contact.copyLabel" aria-label="Copier l'adresse contact@alpivodka.com">
+                <span data-i18n="contact.copy">Copier</span>
+              </button>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3 data-i18n="contact.formTitle">Écrire à l'équipe</h3>
+            <!-- Trade form: JSON POST to FormSubmit. The first submission emails an activation link to contact@alpivodka.com. -->
+            <form id="contact-form" class="trade-form" action="https://formsubmit.co/contact@alpivodka.com" method="POST" accept-charset="UTF-8">
+              <div class="hp" aria-hidden="true">
+                <label for="honey">Website</label>
+                <input id="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" value="">
+              </div>
+              <input type="hidden" name="_subject" value="[Alpi Vodka B2B]">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <div id="form-fields" class="form-grid">
+                <div class="field">
+                  <label for="field-name" data-i18n="contact.name">Nom</label>
+                  <input id="field-name" name="Nom" type="text" autocomplete="name" required maxlength="120" data-i18n-placeholder="contact.phName" placeholder="Votre nom">
+                </div>
+                <div class="field">
+                  <label for="field-company" data-i18n="contact.company">Société</label>
+                  <input id="field-company" name="Société" type="text" autocomplete="organization" required maxlength="160" data-i18n-placeholder="contact.phCompany" placeholder="Votre société">
+                </div>
+                <div class="field is-wide">
+                  <label for="field-profile" data-i18n="contact.profile">Profil professionnel</label>
+                  <select id="field-profile" name="Profil" required>
+                    <option value="" selected disabled data-i18n="contact.profilePlaceholder">Choisir un profil</option>
+                    <option value="distributor" data-i18n="contact.opt.distributor">Distributeur</option>
+                    <option value="retail" data-i18n="contact.opt.retail">Grande distribution</option>
+                    <option value="caviste" data-i18n="contact.opt.caviste">Caviste</option>
+                    <option value="club" data-i18n="contact.opt.club">Club &amp; CHR</option>
+                    <option value="press" data-i18n="contact.opt.press">Concours &amp; Presse</option>
+                    <option value="other" data-i18n="contact.opt.other">Autre</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="field-email" data-i18n="contact.email">E-mail</label>
+                  <input id="field-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" data-i18n-placeholder="contact.phEmail" placeholder="vous@societe.com">
+                </div>
+                <div class="field">
+                  <label for="field-phone" data-i18n="contact.phone">Téléphone (facultatif)</label>
+                  <input id="field-phone" name="Téléphone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" data-i18n-placeholder="contact.phPhone" placeholder="">
+                </div>
+                <div class="field is-wide">
+                  <label for="field-message" data-i18n="contact.message">Message</label>
+                  <textarea id="field-message" name="Message" required maxlength="5000" rows="5" data-i18n-placeholder="contact.phMessage" placeholder="Votre circuit, vos volumes, votre demande."></textarea>
+                </div>
+                <div class="form-actions is-wide">
+                  <button type="submit" class="btn btn--solid" id="form-submit">
+                    <span data-i18n="contact.submit">Envoyer</span>
+                  </button>
+                </div>
+              </div>
+              <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-top">
+        <a class="brand-logo" href="#top">
+          <img src="./assets/img/logo-alpi.png" alt="Alpi Vodka" width="780" height="572">
+        </a>
+        <nav class="footer-nav" data-i18n-aria="footer.nav" aria-label="Pied de page">
+          <ul>
+            <li><a href="#piliers" data-i18n="nav.pillars">Piliers</a></li>
+            <li><a href="#bouteilles" data-i18n="nav.bottles">Les Bouteilles</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact Pro</a></li>
+          </ul>
+        </nav>
+        <a class="footer-mail" href="mailto:contact@alpivodka.com">contact@alpivodka.com</a>
+      </div>
+      <div class="wrap footer-legal">
+        <span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="evin">
+          <span data-i18n="evin.fr">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span>
+          <span class="only-en" data-i18n="evin.en">Alcohol abuse is dangerous to your health. Please drink in moderation.</span>
+        </p>
+        <p class="rights">© 2026 Alpi Vodka</p>
+        <button type="button" class="btn btn--ghost" id="open-legal" data-i18n="footer.legal">Mentions légales</button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="legal-modal" class="legal" aria-labelledby="legal-title">
+    <div class="legal__bar">
+      <h2 id="legal-title" data-i18n="legal.title">Mentions légales</h2>
+      <button type="button" class="legal__close" id="legal-close" data-i18n-aria="legal.close" aria-label="Fermer">×</button>
+    </div>
+    <p class="quiet" data-i18n="legal.intro">Les informations d'identification de la société seront publiées ici dès qu'elles sont disponibles.</p>
+    <h3 data-i18n="legal.publisher">Éditeur du site</h3>
+    <dl class="legal-dl">
+      <dt data-i18n="legal.company">Raison sociale</dt>
+      <dd><span class="tbc">[À compléter]</span></dd>
+      <dt data-i18n="legal.address">Adresse</dt>
+      <dd><span class="tbc">[À compléter]</span></dd>
+      <dt>SIRET</dt>
+      <dd><span class="tbc">[À compléter]</span></dd>
+      <dt data-i18n="legal.contact">Contact</dt>
+      <dd><a href="mailto:contact@alpivodka.com">contact@alpivodka.com</a></dd>
+    </dl>
+    <h3 data-i18n="legal.host">Hébergement</h3>
+    <p class="quiet" data-i18n="legal.hostText">Site statique hébergé sur GitHub Pages (GitHub, Inc.). Le dépôt peut être servi à la racine d'un domaine ou dans un sous-chemin.</p>
+    <h3 data-i18n="legal.privacyTitle">Formulaire de contact</h3>
+    <p class="quiet" data-i18n="legal.privacy">Les informations envoyées via le formulaire (nom, société, profil, e-mail, téléphone, message) sont transmises à contact@alpivodka.com pour répondre à une demande professionnelle, par l'intermédiaire de FormSubmit (formsubmit.co). Aucun autre usage n'est décrit sur ce site.</p>
+    <h3 data-i18n="legal.fontsTitle">Typographies</h3>
+    <p class="quiet" data-i18n="legal.fonts">DM Serif Display et DM Sans, fournies par Google Fonts (Google).</p>
+    <h3 data-i18n="legal.ipTitle">Contenu</h3>
+    <p class="quiet" data-i18n="legal.ip">Les textes, visuels et la marque Alpi présentés sur ce site appartiennent à leurs titulaires. Toute reproduction non autorisée est interdite.</p>
+    <p class="evin">
+      <span data-i18n="evin.fr">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span>
+      <span class="only-en" data-i18n="evin.en">Alcohol abuse is dangerous to your health. Please drink in moderation.</span>
+    </p>
+    <button type="button" class="btn btn--ghost" id="legal-dismiss" data-i18n="legal.close">Fermer</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
