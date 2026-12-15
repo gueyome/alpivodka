@@ -56,6 +56,12 @@
   box-sizing: border-box;
 }
 
+/* Author `display` beats the UA `[hidden]` hint, so `.form-grid` kept the
+   fields on screen after a successful submit. The attribute stays authoritative. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   background: var(--black);
   scroll-behavior: smooth;
@@ -1282,6 +1288,14 @@ html.js .reveal.is-in {
 }
 
 @media (max-width: 860px) {
+  /* Portrait viewports already show the full 16:9 frame, so object-position
+     cannot drop the cap out of the dark header and hero gradients. Scale from
+     the top and shift down until the whole cap sits under that band. */
+  .hero__img {
+    transform: scale(1.14) translateY(6%);
+    transform-origin: 82% 0%;
+  }
+
   .hero .lede {
     max-width: 16.5rem;
   }

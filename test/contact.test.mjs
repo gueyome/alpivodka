@@ -180,6 +180,66 @@ test("function source paths are not passed through as static files", async () =>
   assert.equal(await api.text(), "api");
 });
 
+test("pages.dev, preview hosts, the apex, and www", async () => {
+  const pages = await redirect({
+    request: new Request("https://alpivodka.pages.dev/bouteilles?ref=trade"),
+    async next() {
+      throw new Error("next should not run");
+    }
+  });
+  assert.equal(pages.status, 301);
+  assert.equal(pages.headers.get("location"), "https://alpivodka.com/bouteilles?ref=trade");
+
+  for (const host of ["7a874a20.alpivodka.pages.dev", "main.alpivodka.pages.dev"]) {
+    let called = false;
+    const preview = await redirect({
+      request: new Request(`https://${host}/bouteilles?ref=trade`),
+      async next() {
+        called = true;
+        return new Response("preview-page", {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" }
+        });
+      }
+    });
+    assert.equal(called, true, host);
+    assert.equal(preview.status, 200, host);
+    assert.equal(preview.headers.get("location"), null, host);
+    assert.equal(preview.headers.get("x-robots-tag"), "noindex", host);
+    assert.equal(await preview.text(), "preview-page", host);
+  }
+
+  const previewSource = await redirect({
+    request: new Request("https://main.alpivodka.pages.dev/functions/api/contact.js"),
+    async next() {
+      throw new Error("next should not run");
+    }
+  });
+  assert.equal(previewSource.status, 404);
+  assert.equal(previewSource.headers.get("x-robots-tag"), "noindex");
+  assert.equal(previewSource.headers.get("cache-control"), "no-store");
+
+  const apex = await redirect({
+    request: new Request("https://alpivodka.com/bouteilles?ref=trade"),
+    async next() {
+      return new Response("apex", { status: 200 });
+    }
+  });
+  assert.equal(apex.status, 200);
+  assert.equal(apex.headers.get("location"), null);
+  assert.equal(apex.headers.get("x-robots-tag"), null);
+  assert.equal(await apex.text(), "apex");
+
+  const www = await redirect({
+    request: new Request("https://www.alpivodka.com/bouteilles?ref=trade"),
+    async next() {
+      throw new Error("next should not run");
+    }
+  });
+  assert.equal(www.status, 301);
+  assert.equal(www.headers.get("location"), "https://alpivodka.com/bouteilles?ref=trade");
+});
+
 test("www requests redirect to the apex and keep the path and query", async () => {
   let called = false;
   const response = await redirect({

@@ -1,3 +1,16 @@
-# Keep Pages Function source out of the static asset upload.
-# Wrangler still compiles /functions into the Functions bundle.
+# Non-public paths. Direct Upload (`wrangler pages deploy`) does not read
+# this file — it only skips a fixed list (_worker.js, _redirects, _headers,
+# _routes.json, functions, **/.DS_Store, **/node_modules, **/.git, .wrangler).
+# Publish with scripts/prepare-deploy.sh, which writes dist-pages/.
+# Tools that do honor .assetsignore should skip the same paths.
+
 /functions
+/README.md
+/test
+/scripts
+/.assetsignore
+/.gitignore
+/.nojekyll
+/.github
+/.wrangler
+/dist-pages
