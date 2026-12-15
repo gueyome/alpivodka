@@ -1,6 +1,38 @@
 /* Alpi Vodka — editorial showcase
    Tokens, layout, and components for the one-page site. */
 
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/dm-sans-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/dm-sans-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./assets/fonts/dm-sans-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/dm-serif-display-latin-400.woff2") format("woff2");
+}
+
 :root {
   --black: #000000;
   --ink: #0a0a0a;
@@ -421,6 +453,15 @@ body.is-menu {
   overflow: hidden;
 }
 
+.hero > picture,
+.pillar-air > picture,
+.pillar-media > picture,
+.edition figure > picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
 .hero__img {
   position: absolute;
   inset: 0;
@@ -428,7 +469,7 @@ body.is-menu {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 68% center;
+  object-position: 82% center;
 }
 
 .hero__shade {
@@ -805,6 +846,16 @@ input:-webkit-autofill {
   color: var(--white);
 }
 
+.form-noscript {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form-noscript a {
+  color: var(--white);
+}
+
 /* Footer */
 
 .site-footer {
@@ -848,6 +899,50 @@ input:-webkit-autofill {
 
 .footer-mail:hover {
   text-decoration: underline;
+}
+
+.footer-contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+}
+
+.social a {
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.social a:hover,
+.social a:focus-visible {
+  color: var(--white);
+}
+
+.noscript-banner {
+  padding: calc(var(--header-h) + 0.35rem) 1.25rem 0.9rem;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+.noscript-banner p {
+  margin: 0.2rem auto;
+  max-width: 40rem;
+  color: var(--white);
+  font-size: 0.95rem;
+}
+
+.noscript-banner a {
+  color: var(--white);
 }
 
 .site-footer .brand-logo img {
@@ -984,6 +1079,10 @@ input:-webkit-autofill {
   font-size: 1.45rem;
 }
 
+.legal .kicker {
+  margin-top: 1.05rem;
+}
+
 .legal-dl {
   display: grid;
   grid-template-columns: 1fr;
@@ -1005,14 +1104,6 @@ input:-webkit-autofill {
 
 .legal a {
   color: var(--white);
-}
-
-.tbc {
-  display: inline-block;
-  border: 1px dashed rgba(255, 255, 255, 0.4);
-  padding: 0.08rem 0.45rem;
-  color: var(--muted);
-  letter-spacing: 0.03em;
 }
 
 .legal .btn {
@@ -1106,8 +1197,8 @@ html.js .reveal.is-in {
     color: var(--white);
   }
 
-  .hero__img {
-    object-position: center 42%;
+  .footer-contact {
+    justify-items: end;
   }
 
   .hero__shade {
@@ -1165,7 +1256,7 @@ html.js .reveal.is-in {
   }
 
   .legal-dl {
-    grid-template-columns: 9.5rem 1fr;
+    grid-template-columns: 12.5rem 1fr;
   }
 
   .legal-dl dt {
@@ -1175,6 +1266,18 @@ html.js .reveal.is-in {
 
   .legal-dl dd {
     margin-bottom: 0.85rem;
+  }
+}
+
+@media (min-width: 900px) and (max-aspect-ratio: 4/3) {
+  .hero__img {
+    object-position: 90% center;
+  }
+}
+
+@media (min-width: 861px) and (min-aspect-ratio: 4/3) {
+  .hero__img {
+    object-position: center 42%;
   }
 }
 

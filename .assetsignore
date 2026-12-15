@@ -1,0 +1,3 @@
+# Keep Pages Function source out of the static asset upload.
+# Wrangler still compiles /functions into the Functions bundle.
+/functions

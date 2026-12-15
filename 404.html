@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable — Alpi Vodka</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/fonts/dm-sans-latin-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "DM Serif Display";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/fonts/dm-serif-display-latin-400.woff2") format("woff2");
+    }
+    html, body { margin: 0; background: #000; color: #fff; }
+    body {
+      font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+    main { width: min(40rem, 100%); }
+    h1, h2 {
+      font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+    }
+    h1 { font-size: clamp(3.2rem, 10vw, 6rem); margin: 0.4rem 0 1rem; }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); margin: 2rem 0 0.6rem; }
+    p { margin: 0.4rem 0; color: rgba(255, 255, 255, 0.72); }
+    a { color: #fff; }
+    .tricolor { display: inline-flex; width: 4.5rem; height: 2px; }
+    .tricolor i { display: block; flex: 1; height: 2px; }
+    .tricolor i:nth-child(1) { background: #2858a8; }
+    .tricolor i:nth-child(2) { background: #fff; }
+    .tricolor i:nth-child(3) { background: #e51c21; }
+    .btn {
+      display: inline-flex;
+      margin-top: 1.2rem;
+      min-height: 2.85rem;
+      padding: 0.75rem 1.3rem;
+      border: 1px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+    .evin { margin-top: 2.2rem; font-size: 0.82rem; max-width: 40rem; }
+    html.lang-en .is-fr { display: none; }
+    html.lang-fr .is-en { display: none; }
+  </style>
+  <script>
+    try {
+      var stored = localStorage.getItem("alpi-lang");
+      var lang = stored === "en" || stored === "fr"
+        ? stored
+        : ((navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "fr");
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add(lang === "en" ? "lang-en" : "lang-fr");
+      if (lang === "en") document.title = "Page not found — Alpi Vodka";
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <main>
+    <span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="is-fr">
+      <h1>Page introuvable.</h1>
+      <p>Cette adresse ne correspond à aucune page d'Alpi Vodka.</p>
+      <a class="btn" href="/">Retour à l'accueil</a>
+    </div>
+    <div class="is-en">
+      <h1>Page not found.</h1>
+      <p>This address does not match a page on Alpi Vodka.</p>
+      <a class="btn" href="/">Back to the homepage</a>
+    </div>
+    <p class="evin">
+      L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br>
+      Alcohol abuse is dangerous to your health. Please drink in moderation.
+    </p>
+  </main>
+</body>
+</html>

@@ -15,6 +15,9 @@ const copy = {
     "nav.close": "Fermer le menu",
     "footer.nav": "Pied de page",
     "footer.legal": "Mentions légales",
+    "social.nav": "Réseaux sociaux",
+    "social.instagram": "Instagram — Alpi Vodka (s'ouvre dans un nouvel onglet)",
+    "social.facebook": "Facebook — Alpi Vodka (s'ouvre dans un nouvel onglet)",
     "hero.kicker": "Vodka française",
     "hero.title": "Pure.",
     "hero.lede": "Distillée et embouteillée dans les Alpes françaises. Une cuvée signature, trois piliers.",
@@ -91,17 +94,38 @@ const copy = {
     "evin.en": "Alcohol abuse is dangerous to your health. Please drink in moderation.",
     "legal.title": "Mentions légales",
     "legal.close": "Fermer",
-    "legal.intro": "Les informations d'identification de la société seront publiées ici dès qu'elles sont disponibles.",
     "legal.publisher": "Éditeur du site",
     "legal.company": "Raison sociale",
+    "legal.companyValue": "CUISTOT CORPORATION, SASU au capital de 1 000 €",
     "legal.address": "Adresse",
+    "legal.addressValue": "15 rue des Halles, 75001 Paris, France",
+    "legal.rcs": "RCS",
+    "legal.rcsValue": "RCS Paris 898 618 368",
+    "legal.siret": "SIRET",
+    "legal.siretValue": "898 618 368 00010",
+    "legal.vat": "TVA intracommunautaire",
+    "legal.vatValue": "FR76898618368",
+    "legal.director": "Directeur de la publication",
+    "legal.directorValue": "Annick Saragaglia",
     "legal.contact": "Contact",
     "legal.host": "Hébergement",
-    "legal.hostText": "Site statique hébergé sur GitHub Pages (GitHub, Inc.). Le dépôt peut être servi à la racine d'un domaine ou dans un sous-chemin.",
-    "legal.privacyTitle": "Formulaire de contact",
-    "legal.privacy": "Les informations envoyées via le formulaire (nom, société, profil, e-mail, téléphone, message) sont transmises à contact@alpivodka.com pour répondre à une demande professionnelle, par l'intermédiaire de FormSubmit (formsubmit.co). Aucun autre usage n'est décrit sur ce site.",
+    "legal.hostText": "Site statique hébergé par Cloudflare Pages (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis).",
+    "legal.privacyTitle": "Données personnelles",
+    "legal.privacyLead": "Les informations du formulaire sont utilisées pour répondre à une demande professionnelle. Lorsqu'elles sont transmises, elles le sont à contact@alpivodka.com. Si l'envoi ne peut pas aboutir, aucune donnée n'est communiquée à un prestataire et la page propose d'écrire directement à cette adresse.",
+    "legal.dataLabel": "Données collectées",
+    "legal.data": "Nom, société, profil professionnel, adresse e-mail, téléphone s'il est indiqué, et message.",
+    "legal.purposeLabel": "Finalité",
+    "legal.purpose": "Répondre à une demande professionnelle (distribution, référencement, club, presse ou partenariat). Aucun autre usage n'est décrit sur ce site.",
+    "legal.basisLabel": "Base légale",
+    "legal.basis": "Intérêt légitime à répondre aux demandes professionnelles et, le cas échéant, mesures précontractuelles prises à la demande de la personne (article 6, paragraphe 1, points b et f, du RGPD).",
+    "legal.recipientsLabel": "Destinataires",
+    "legal.recipients": "Destinataire : contact@alpivodka.com. L'hébergement est assuré par Cloudflare, Inc. (Cloudflare Pages). L'acheminement de l'e-mail est assuré par Resend (resend.com) lorsque le service d'envoi est configuré. Resend est alors le sous-traitant de cet acheminement.",
+    "legal.retentionLabel": "Conservation",
+    "legal.retention": "Les messages sont conservés trois ans à compter du dernier contact.",
+    "legal.rightsLabel": "Vos droits",
+    "legal.rights": "Vous pouvez demander l'accès, la rectification, l'effacement, l'opposition, la limitation du traitement et la portabilité en écrivant à contact@alpivodka.com. Vous pouvez aussi introduire une réclamation auprès de la CNIL, 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, www.cnil.fr.",
     "legal.fontsTitle": "Typographies",
-    "legal.fonts": "DM Serif Display et DM Sans, fournies par Google Fonts (Google).",
+    "legal.fonts": "DM Sans et DM Serif Display sont auto-hébergées sur ce site (fichiers woff2), sous la SIL Open Font License. Aucune requête n'est envoyée à Google Fonts.",
     "legal.ipTitle": "Contenu",
     "legal.ip": "Les textes, visuels et la marque Alpi présentés sur ce site appartiennent à leurs titulaires. Toute reproduction non autorisée est interdite."
   },
@@ -118,6 +142,9 @@ const copy = {
     "nav.close": "Close menu",
     "footer.nav": "Footer",
     "footer.legal": "Legal notice",
+    "social.nav": "Social media",
+    "social.instagram": "Instagram — Alpi Vodka (opens in a new tab)",
+    "social.facebook": "Facebook — Alpi Vodka (opens in a new tab)",
     "hero.kicker": "French Alpine vodka",
     "hero.title": "Pure.",
     "hero.lede": "Distilled and bottled in the French Alps. One signature cuvée, three pillars.",
@@ -194,29 +221,41 @@ const copy = {
     "evin.en": "Alcohol abuse is dangerous to your health. Please drink in moderation.",
     "legal.title": "Legal notice",
     "legal.close": "Close",
-    "legal.intro": "Company identification details will be published here as soon as they are available.",
     "legal.publisher": "Site publisher",
     "legal.company": "Company name",
-    "legal.address": "Address",
+    "legal.companyValue": "CUISTOT CORPORATION, SASU with a share capital of €1,000",
+    "legal.address": "Registered office",
+    "legal.addressValue": "15 rue des Halles, 75001 Paris, France",
+    "legal.rcs": "RCS",
+    "legal.rcsValue": "RCS Paris 898 618 368",
+    "legal.siret": "SIRET",
+    "legal.siretValue": "898 618 368 00010",
+    "legal.vat": "EU VAT",
+    "legal.vatValue": "FR76898618368",
+    "legal.director": "Publication director",
+    "legal.directorValue": "Annick Saragaglia",
     "legal.contact": "Contact",
     "legal.host": "Hosting",
-    "legal.hostText": "Static site hosted on GitHub Pages (GitHub, Inc.). The repository can be served at a domain root or in a subpath.",
-    "legal.privacyTitle": "Contact form",
-    "legal.privacy": "Details sent through the form (name, company, profile, email, phone, message) are forwarded to contact@alpivodka.com in order to answer a trade enquiry, via FormSubmit (formsubmit.co). No other use is described on this site.",
+    "legal.hostText": "Static site hosted on Cloudflare Pages (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA).",
+    "legal.privacyTitle": "Personal data",
+    "legal.privacyLead": "Details sent through the form are used to answer a trade enquiry. When they are transmitted, they go to contact@alpivodka.com. If the message cannot be sent, nothing is passed to a processor and the page offers a direct email to that address.",
+    "legal.dataLabel": "Data collected",
+    "legal.data": "Name, company, professional profile, email address, phone number if given, and message.",
+    "legal.purposeLabel": "Purpose",
+    "legal.purpose": "To answer a trade enquiry (distribution, listings, club, press, or partnership). No other use is described on this site.",
+    "legal.basisLabel": "Legal basis",
+    "legal.basis": "Legitimate interest in answering trade enquiries and, where relevant, pre-contractual steps taken at the person's request (Article 6(1)(b) and 6(1)(f) GDPR).",
+    "legal.recipientsLabel": "Recipients",
+    "legal.recipients": "Recipient: contact@alpivodka.com. Hosting is provided by Cloudflare, Inc. (Cloudflare Pages). Email delivery is provided by Resend (resend.com) when the sending service is configured. Resend is then the processor for that delivery.",
+    "legal.retentionLabel": "Retention",
+    "legal.retention": "Messages are kept for three years after the last contact.",
+    "legal.rightsLabel": "Your rights",
+    "legal.rights": "You may request access, rectification, erasure, objection, restriction of processing, and portability by writing to contact@alpivodka.com. You may also lodge a complaint with the CNIL, 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, France, www.cnil.fr.",
     "legal.fontsTitle": "Typefaces",
-    "legal.fonts": "DM Serif Display and DM Sans, served by Google Fonts (Google).",
+    "legal.fonts": "DM Sans and DM Serif Display are self-hosted on this site (woff2 files) under the SIL Open Font License. No request is sent to Google Fonts.",
     "legal.ipTitle": "Content",
     "legal.ip": "The texts, images, and Alpi mark shown on this site belong to their respective owners. Unauthorized reproduction is prohibited."
   }
-};
-
-const PROFILE_FR = {
-  distributor: "Distributeur",
-  retail: "Grande distribution",
-  caviste: "Caviste",
-  club: "Club & CHR",
-  press: "Concours & Presse",
-  other: "Autre"
 };
 
 const EMAIL = "contact@alpivodka.com";
@@ -263,6 +302,8 @@ function applyLanguage() {
   if (ogDesc && description) ogDesc.setAttribute("content", description);
   const ogLocale = document.querySelector('meta[property="og:locale"]');
   if (ogLocale) ogLocale.setAttribute("content", lang === "fr" ? "fr_FR" : "en_US");
+  const langField = document.getElementById("field-lang");
+  if (langField) langField.value = lang === "fr" ? "Français" : "English";
 
   document.querySelectorAll("[data-i18n]").forEach(function (el) {
     const value = t(el.getAttribute("data-i18n"));
@@ -504,9 +545,11 @@ function buildMailto() {
   const phone = fieldValue("field-phone");
   if (phone) lines.push(t("contact.phone") + ": " + phone);
   lines.push("", fieldValue("field-message"));
+  let body = lines.join("\n");
+  if (body.length > 1800) body = body.slice(0, 1799) + "…";
   return "mailto:" + EMAIL
     + "?subject=" + encodeURIComponent("[Alpi Vodka B2B]")
-    + "&body=" + encodeURIComponent(lines.join("\n"));
+    + "&body=" + encodeURIComponent(body);
 }
 
 function renderFormState(options) {
@@ -599,14 +642,10 @@ function submitForm(event) {
   const payload = {
     Nom: name,
     "Société": company,
-    Profil: PROFILE_FR[profile.value] || profile.label,
+    Profil: profile.value,
     email: email,
     Message: message,
     Langue: lang === "fr" ? "Français" : "English",
-    _subject: "[Alpi Vodka B2B]",
-    _replyto: email,
-    _captcha: "false",
-    _template: "table",
     _honey: ""
   };
   if (phone) payload["Téléphone"] = phone;
@@ -617,7 +656,7 @@ function submitForm(event) {
   const controller = new AbortController();
   const timer = window.setTimeout(function () { controller.abort(); }, 20000);
 
-  fetch("https://formsubmit.co/ajax/contact@alpivodka.com", {
+  fetch("./api/contact", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -627,7 +666,7 @@ function submitForm(event) {
     signal: controller.signal
   }).then(function (response) {
     return response.json().catch(function () { return {}; }).then(function (data) {
-      if (!response.ok || data.success === false || data.success === "false") {
+      if (!response.ok || data.ok !== true) {
         throw new Error("submit");
       }
       formState = "success";

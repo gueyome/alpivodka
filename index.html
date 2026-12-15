@@ -15,7 +15,9 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alpi Vodka — Pure.</title>
+  <!--email_off-->
   <meta name="description" content="Alpi Vodka, vodka française distillée et embouteillée dans les Alpes. Une cuvée signature, deux habillages : Édition Givrée et Édition Dorée. Contact professionnels : contact@alpivodka.com.">
+  <!--/email_off-->
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Alpi Vodka — Pure.">
@@ -23,13 +25,21 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="./assets/img/hero-alpes.png">
+  <link rel="canonical" href="https://alpivodka.com/">
+  <meta property="og:url" content="https://alpivodka.com/">
+  <meta property="og:site_name" content="Alpi Vodka">
+  <meta property="og:image" content="https://alpivodka.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alpi Vodka, bouteille dans les Alpes françaises.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://alpivodka.com/assets/img/og.jpg">
+  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/dm-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/dm-serif-display-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="preload" as="image" href="./assets/img/hero-alpes.png">
   <style>
     html, body { background: #000; margin: 0; }
     html.age-cleared .age-gate { display: none; }
@@ -37,7 +47,11 @@
     html.age-cleared body.is-locked { overflow: auto; }
     html.lang-pending body { visibility: hidden; }
   </style>
-  <noscript><style>html.lang-pending body { visibility: visible !important; }</style></noscript>
+  <noscript><style>
+    html.lang-pending body { visibility: visible !important; }
+    .age-gate { display: none !important; }
+    body.is-locked { overflow: auto !important; }
+  </style></noscript>
 </head>
 <body class="is-locked">
   <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-text" tabindex="-1">
@@ -69,22 +83,32 @@
         <span class="only-en" data-i18n="evin.en">Alcohol abuse is dangerous to your health. Please drink in moderation.</span>
       </p>
       <noscript>
-        <p class="noscript">Activez JavaScript pour confirmer votre âge et afficher le site. Enable JavaScript to confirm your age and view the site.</p>
+        <p class="noscript">JavaScript est désactivé : la page reste lisible. Pour écrire : <!--email_off-->contact@alpivodka.com<!--/email_off-->. JavaScript is disabled: this page stays readable. To write to us: <!--email_off-->contact@alpivodka.com<!--/email_off-->.</p>
       </noscript>
     </div>
   </div>
 
-  <div id="page" inert>
+  <div id="page">
     <script>
       (function () {
-        if (!document.documentElement.classList.contains("age-cleared")) return;
         var page = document.getElementById("page");
+        var cleared = document.documentElement.classList.contains("age-cleared");
+        if (!cleared) {
+          if (page) page.setAttribute("inert", "");
+          return;
+        }
         if (page) page.removeAttribute("inert");
         document.body.classList.remove("is-locked");
         var gate = document.getElementById("age-gate");
         if (gate) gate.hidden = true;
       })();
     </script>
+    <noscript>
+      <div class="noscript-banner">
+        <p>JavaScript est désactivé : la page reste lisible. Pour nous écrire : <!--email_off--><a href="mailto:contact@alpivodka.com">contact@alpivodka.com</a><!--/email_off-->.</p>
+        <p lang="en">JavaScript is disabled: this page stays readable. To write to us: <!--email_off--><a href="mailto:contact@alpivodka.com">contact@alpivodka.com</a><!--/email_off-->.</p>
+      </div>
+    </noscript>
     <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
     <header class="site-header">
       <div class="header-bar">
@@ -113,7 +137,11 @@
 
     <main id="contenu">
       <section class="hero" id="top">
-        <img class="hero__img" src="./assets/img/hero-alpes.png" alt="" width="1280" height="720" fetchpriority="high">
+        <picture>
+          <source type="image/avif" sizes="100vw" srcset="./assets/img/hero-alpes-640.avif 640w, ./assets/img/hero-alpes-960.avif 960w, ./assets/img/hero-alpes-1280.avif 1280w">
+          <source type="image/webp" sizes="100vw" srcset="./assets/img/hero-alpes-640.webp 640w, ./assets/img/hero-alpes-960.webp 960w, ./assets/img/hero-alpes-1280.webp 1280w">
+          <img class="hero__img" src="./assets/img/hero-alpes.png" alt="" width="1280" height="720" fetchpriority="high">
+        </picture>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="wrap hero__content">
           <p class="kicker" data-i18n="hero.kicker">Vodka française</p>
@@ -135,7 +163,11 @@
         </div>
 
         <article class="pillar-air reveal">
-          <img src="./assets/img/hero-alpes.png" width="1280" height="720" loading="lazy" alt="Sommets enneigés des Alpes dans une lumière dorée, avec la bouteille Alpi posée dans la neige." data-i18n-alt="air.alt">
+          <picture>
+            <source type="image/avif" sizes="100vw" srcset="./assets/img/hero-alpes-640.avif 640w, ./assets/img/hero-alpes-960.avif 960w, ./assets/img/hero-alpes-1280.avif 1280w">
+            <source type="image/webp" sizes="100vw" srcset="./assets/img/hero-alpes-640.webp 640w, ./assets/img/hero-alpes-960.webp 960w, ./assets/img/hero-alpes-1280.webp 1280w">
+            <img src="./assets/img/hero-alpes.png" width="1280" height="720" loading="lazy" alt="Sommets enneigés des Alpes dans une lumière dorée, avec la bouteille Alpi posée dans la neige." data-i18n-alt="air.alt">
+          </picture>
           <div class="pillar-air__shade" aria-hidden="true"></div>
           <div class="pillar-copy">
             <p class="index">01</p>
@@ -151,13 +183,21 @@
             <p class="quiet" data-i18n="earth.text">Distillée et embouteillée dans les Alpes françaises. Le territoire et le geste tiennent la cuvée : la même, dans chaque bouteille.</p>
           </div>
           <div class="pillar-media">
-            <img src="./assets/img/bottle-doree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi dans un chalet alpin au soir, face aux sommets enneigés." data-i18n-alt="earth.alt">
+            <picture>
+              <source type="image/avif" sizes="(min-width: 861px) 55vw, 100vw" srcset="./assets/img/bottle-doree-480.avif 480w, ./assets/img/bottle-doree-720.avif 720w, ./assets/img/bottle-doree-864.avif 864w">
+              <source type="image/webp" sizes="(min-width: 861px) 55vw, 100vw" srcset="./assets/img/bottle-doree-480.webp 480w, ./assets/img/bottle-doree-720.webp 720w, ./assets/img/bottle-doree-864.webp 864w">
+              <img src="./assets/img/bottle-doree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi dans un chalet alpin au soir, face aux sommets enneigés." data-i18n-alt="earth.alt">
+            </picture>
           </div>
         </article>
 
         <article class="pillar-split pillar-split--water reveal">
           <div class="pillar-media">
-            <img src="./assets/img/cocktail-serve.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi givrée à côté d'un verre taillé, d'un glaçon et d'un zeste de citron." data-i18n-alt="water.alt">
+            <picture>
+              <source type="image/avif" sizes="(min-width: 861px) 55vw, 100vw" srcset="./assets/img/cocktail-serve-480.avif 480w, ./assets/img/cocktail-serve-720.avif 720w, ./assets/img/cocktail-serve-864.avif 864w">
+              <source type="image/webp" sizes="(min-width: 861px) 55vw, 100vw" srcset="./assets/img/cocktail-serve-480.webp 480w, ./assets/img/cocktail-serve-720.webp 720w, ./assets/img/cocktail-serve-864.webp 864w">
+              <img src="./assets/img/cocktail-serve.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi givrée à côté d'un verre taillé, d'un glaçon et d'un zeste de citron." data-i18n-alt="water.alt">
+            </picture>
           </div>
           <div class="pillar-copy">
             <p class="index">03</p>
@@ -183,7 +223,11 @@
           <div class="edition-grid">
             <article class="edition edition--givree reveal">
               <figure>
-                <img src="./assets/img/bottle-givree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Givrée sur un bloc de glace." data-i18n-alt="givree.alt">
+                <picture>
+                  <source type="image/avif" sizes="(min-width: 861px) 34rem, 100vw" srcset="./assets/img/bottle-givree-480.avif 480w, ./assets/img/bottle-givree-720.avif 720w, ./assets/img/bottle-givree-864.avif 864w">
+                  <source type="image/webp" sizes="(min-width: 861px) 34rem, 100vw" srcset="./assets/img/bottle-givree-480.webp 480w, ./assets/img/bottle-givree-720.webp 720w, ./assets/img/bottle-givree-864.webp 864w">
+                  <img src="./assets/img/bottle-givree.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Givrée sur un bloc de glace." data-i18n-alt="givree.alt">
+                </picture>
               </figure>
               <div class="edition__body">
                 <p class="kicker" data-i18n="givree.channel">Grande distribution, supermarchés et cavistes</p>
@@ -194,7 +238,11 @@
             </article>
             <article class="edition edition--doree reveal">
               <figure>
-                <img src="./assets/img/bottle-doree-club.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Dorée dans un seau à glace, en boîte de nuit." data-i18n-alt="doree.alt">
+                <picture>
+                  <source type="image/avif" sizes="(min-width: 861px) 34rem, 100vw" srcset="./assets/img/bottle-doree-club-480.avif 480w, ./assets/img/bottle-doree-club-720.avif 720w, ./assets/img/bottle-doree-club-864.avif 864w">
+                  <source type="image/webp" sizes="(min-width: 861px) 34rem, 100vw" srcset="./assets/img/bottle-doree-club-480.webp 480w, ./assets/img/bottle-doree-club-720.webp 720w, ./assets/img/bottle-doree-club-864.webp 864w">
+                  <img src="./assets/img/bottle-doree-club.png" width="864" height="1152" loading="lazy" alt="Bouteille Alpi Édition Dorée dans un seau à glace, en boîte de nuit." data-i18n-alt="doree.alt">
+                </picture>
               </figure>
               <div class="edition__body">
                 <p class="kicker" data-i18n="doree.channel">Boîtes de nuit, clubs et établissements festifs</p>
@@ -214,23 +262,25 @@
             <h2 data-i18n="contact.title">Contact pro.</h2>
             <p class="lede" data-i18n="contact.lede">Distributeurs, grossistes, grande distribution, cavistes, clubs et CHR, concours et presse : écrivez-nous.</p>
             <div class="email-block">
-              <a class="email-link" href="mailto:contact@alpivodka.com">contact@alpivodka.com</a>
-              <button type="button" class="btn btn--ghost" id="copy-email" data-i18n-aria="contact.copyLabel" aria-label="Copier l'adresse contact@alpivodka.com">
+              <!--email_off--><a class="email-link" href="mailto:contact@alpivodka.com">contact@alpivodka.com</a><!--/email_off-->
+              <!--email_off--><button type="button" class="btn btn--ghost" id="copy-email" data-i18n-aria="contact.copyLabel" aria-label="Copier l'adresse contact@alpivodka.com">
                 <span data-i18n="contact.copy">Copier</span>
-              </button>
+              </button><!--/email_off-->
+              <nav class="social" data-i18n-aria="social.nav" aria-label="Réseaux sociaux">
+                <a href="https://www.instagram.com/alpi.vodka/" target="_blank" rel="noopener noreferrer" data-i18n-aria="social.instagram" aria-label="Instagram — Alpi Vodka (s'ouvre dans un nouvel onglet)">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=61597264960554" target="_blank" rel="noopener noreferrer" data-i18n-aria="social.facebook" aria-label="Facebook — Alpi Vodka (s'ouvre dans un nouvel onglet)">Facebook</a>
+              </nav>
             </div>
           </div>
           <div class="reveal">
             <h3 data-i18n="contact.formTitle">Écrire à l'équipe</h3>
-            <!-- Trade form: JSON POST to FormSubmit. The first submission emails an activation link to contact@alpivodka.com. -->
-            <form id="contact-form" class="trade-form" action="https://formsubmit.co/contact@alpivodka.com" method="POST" accept-charset="UTF-8">
+            <!-- Trade form: same-origin POST to the Pages Function /api/contact. Without a Resend key the function returns 503 and the page shows the mailto fallback. -->
+            <form id="contact-form" class="trade-form" action="./api/contact" method="POST" accept-charset="UTF-8">
               <div class="hp" aria-hidden="true">
                 <label for="honey">Website</label>
                 <input id="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" value="">
               </div>
-              <input type="hidden" name="_subject" value="[Alpi Vodka B2B]">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="Langue" id="field-lang" value="Français">
               <div id="form-fields" class="form-grid">
                 <div class="field">
                   <label for="field-name" data-i18n="contact.name">Nom</label>
@@ -270,6 +320,9 @@
                   </button>
                 </div>
               </div>
+              <noscript>
+                <p class="form-noscript">Sans JavaScript, le formulaire est envoyé au serveur du site. S'il ne répond pas, écrivez à <!--email_off--><a href="mailto:contact@alpivodka.com?subject=%5BAlpi%20Vodka%20B2B%5D">contact@alpivodka.com</a><!--/email_off-->. Without JavaScript, the form is sent to the site server. If it does not answer, write to the same address.</p>
+              </noscript>
               <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
             </form>
           </div>
@@ -289,7 +342,13 @@
             <li><a href="#contact" data-i18n="nav.contact">Contact Pro</a></li>
           </ul>
         </nav>
-        <a class="footer-mail" href="mailto:contact@alpivodka.com">contact@alpivodka.com</a>
+        <div class="footer-contact">
+          <!--email_off--><a class="footer-mail" href="mailto:contact@alpivodka.com">contact@alpivodka.com</a><!--/email_off-->
+          <nav class="social" data-i18n-aria="social.nav" aria-label="Réseaux sociaux">
+            <a href="https://www.instagram.com/alpi.vodka/" target="_blank" rel="noopener noreferrer" data-i18n-aria="social.instagram" aria-label="Instagram — Alpi Vodka (s'ouvre dans un nouvel onglet)">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61597264960554" target="_blank" rel="noopener noreferrer" data-i18n-aria="social.facebook" aria-label="Facebook — Alpi Vodka (s'ouvre dans un nouvel onglet)">Facebook</a>
+          </nav>
+        </div>
       </div>
       <div class="wrap footer-legal">
         <span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -308,24 +367,41 @@
       <h2 id="legal-title" data-i18n="legal.title">Mentions légales</h2>
       <button type="button" class="legal__close" id="legal-close" data-i18n-aria="legal.close" aria-label="Fermer">×</button>
     </div>
-    <p class="quiet" data-i18n="legal.intro">Les informations d'identification de la société seront publiées ici dès qu'elles sont disponibles.</p>
     <h3 data-i18n="legal.publisher">Éditeur du site</h3>
     <dl class="legal-dl">
       <dt data-i18n="legal.company">Raison sociale</dt>
-      <dd><span class="tbc">[À compléter]</span></dd>
+      <dd data-i18n="legal.companyValue">CUISTOT CORPORATION, SASU au capital de 1 000 €</dd>
       <dt data-i18n="legal.address">Adresse</dt>
-      <dd><span class="tbc">[À compléter]</span></dd>
-      <dt>SIRET</dt>
-      <dd><span class="tbc">[À compléter]</span></dd>
+      <dd data-i18n="legal.addressValue">15 rue des Halles, 75001 Paris, France</dd>
+      <dt data-i18n="legal.rcs">RCS</dt>
+      <dd data-i18n="legal.rcsValue">RCS Paris 898 618 368</dd>
+      <dt data-i18n="legal.siret">SIRET</dt>
+      <dd data-i18n="legal.siretValue">898 618 368 00010</dd>
+      <dt data-i18n="legal.vat">TVA intracommunautaire</dt>
+      <dd data-i18n="legal.vatValue">FR76898618368</dd>
+      <dt data-i18n="legal.director">Directeur de la publication</dt>
+      <dd data-i18n="legal.directorValue">Annick Saragaglia</dd>
       <dt data-i18n="legal.contact">Contact</dt>
-      <dd><a href="mailto:contact@alpivodka.com">contact@alpivodka.com</a></dd>
+      <dd><!--email_off--><a href="mailto:contact@alpivodka.com">contact@alpivodka.com</a><!--/email_off--></dd>
     </dl>
     <h3 data-i18n="legal.host">Hébergement</h3>
-    <p class="quiet" data-i18n="legal.hostText">Site statique hébergé sur GitHub Pages (GitHub, Inc.). Le dépôt peut être servi à la racine d'un domaine ou dans un sous-chemin.</p>
-    <h3 data-i18n="legal.privacyTitle">Formulaire de contact</h3>
-    <p class="quiet" data-i18n="legal.privacy">Les informations envoyées via le formulaire (nom, société, profil, e-mail, téléphone, message) sont transmises à contact@alpivodka.com pour répondre à une demande professionnelle, par l'intermédiaire de FormSubmit (formsubmit.co). Aucun autre usage n'est décrit sur ce site.</p>
+    <p class="quiet" data-i18n="legal.hostText">Site statique hébergé par Cloudflare Pages (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis).</p>
+    <h3 data-i18n="legal.privacyTitle">Données personnelles</h3>
+    <p class="quiet" data-i18n="legal.privacyLead">Les informations du formulaire sont utilisées pour répondre à une demande professionnelle. Lorsqu'elles sont transmises, elles le sont à <!--email_off-->contact@alpivodka.com<!--/email_off-->. Si l'envoi ne peut pas aboutir, aucune donnée n'est communiquée à un prestataire et la page propose d'écrire directement à cette adresse.</p>
+    <p class="kicker" data-i18n="legal.dataLabel">Données collectées</p>
+    <p class="quiet" data-i18n="legal.data">Nom, société, profil professionnel, adresse e-mail, téléphone s'il est indiqué, et message.</p>
+    <p class="kicker" data-i18n="legal.purposeLabel">Finalité</p>
+    <p class="quiet" data-i18n="legal.purpose">Répondre à une demande professionnelle (distribution, référencement, club, presse ou partenariat). Aucun autre usage n'est décrit sur ce site.</p>
+    <p class="kicker" data-i18n="legal.basisLabel">Base légale</p>
+    <p class="quiet" data-i18n="legal.basis">Intérêt légitime à répondre aux demandes professionnelles et, le cas échéant, mesures précontractuelles prises à la demande de la personne (article 6, paragraphe 1, points b et f, du RGPD).</p>
+    <p class="kicker" data-i18n="legal.recipientsLabel">Destinataires</p>
+    <p class="quiet" data-i18n="legal.recipients">Destinataire : <!--email_off-->contact@alpivodka.com<!--/email_off-->. L'hébergement est assuré par Cloudflare, Inc. (Cloudflare Pages). L'acheminement de l'e-mail est assuré par Resend (resend.com) lorsque le service d'envoi est configuré. Resend est alors le sous-traitant de cet acheminement.</p>
+    <p class="kicker" data-i18n="legal.retentionLabel">Conservation</p>
+    <p class="quiet" data-i18n="legal.retention">Les messages sont conservés trois ans à compter du dernier contact.</p>
+    <p class="kicker" data-i18n="legal.rightsLabel">Vos droits</p>
+    <p class="quiet" data-i18n="legal.rights">Vous pouvez demander l'accès, la rectification, l'effacement, l'opposition, la limitation du traitement et la portabilité en écrivant à <!--email_off-->contact@alpivodka.com<!--/email_off-->. Vous pouvez aussi introduire une réclamation auprès de la CNIL, 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, www.cnil.fr.</p>
     <h3 data-i18n="legal.fontsTitle">Typographies</h3>
-    <p class="quiet" data-i18n="legal.fonts">DM Serif Display et DM Sans, fournies par Google Fonts (Google).</p>
+    <p class="quiet" data-i18n="legal.fonts">DM Sans et DM Serif Display sont auto-hébergées sur ce site (fichiers woff2), sous la SIL Open Font License. Aucune requête n'est envoyée à Google Fonts.</p>
     <h3 data-i18n="legal.ipTitle">Contenu</h3>
     <p class="quiet" data-i18n="legal.ip">Les textes, visuels et la marque Alpi présentés sur ce site appartiennent à leurs titulaires. Toute reproduction non autorisée est interdite.</p>
     <p class="evin">
