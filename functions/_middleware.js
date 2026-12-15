@@ -12,5 +12,10 @@ export async function onRequest(context) {
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
+  // pages dev serves the project directory, so /functions/*.js would otherwise
+  // be a public static file. The compiled routes stay at /api/contact.
+  if (url.pathname === "/functions" || url.pathname.startsWith("/functions/")) {
+    return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+  }
   return context.next();
 }

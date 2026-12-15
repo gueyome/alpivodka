@@ -32,6 +32,8 @@ Language is stored under `alpi-lang` (`fr` or `en`).
 
 There is no build command. Publish the repository root.
 
+`wrangler pages deploy` already leaves `functions/` out of the static file list and uploads it only as the Functions bundle. `.assetsignore` repeats that exclusion for uploaders that honor it. `wrangler pages dev` serves the working tree, so `functions/_middleware.js` answers **404** for `/functions/*` and still runs `/api/contact`. A manual zip must still contain `functions/` or the form and the www redirect do not exist.
+
 A manual direct upload (dashboard zip or `wrangler pages deploy`) must include the whole root, in particular:
 
 - `functions/` (the contact endpoint and the www redirect do not exist without it)
@@ -41,7 +43,7 @@ A manual direct upload (dashboard zip or `wrangler pages deploy`) must include t
 
 The previous production zip left out `favicon.svg`, so `/favicon.svg` and `/favicon.ico` answered with the homepage HTML.
 
-GitHub Pages still publishes the static files through [`.github/workflows/pages.yml`](.github/workflows/pages.yml) when **Settings → Pages → Source** is **GitHub Actions**. Pages Functions do not run on GitHub Pages: the form falls back to the mailto link. The project URL is `https://gueyome.github.io/alpivodka/`.
+GitHub Pages still publishes the static files through [`.github/workflows/pages.yml`](.github/workflows/pages.yml) when **Settings → Pages → Source** is **GitHub Actions**. Pages Functions do not run there, so the form falls back to the mailto link and `/functions/api/contact.js` is an ordinary file. The project URL is `https://gueyome.github.io/alpivodka/`.
 
 ## Contact form (Resend via a Pages Function)
 
@@ -92,6 +94,6 @@ Unknown URLs use `404.html` (HTTP 404) instead of the homepage. Its CSS is inlin
 
 - **Sentences, labels, and the legal notice** live in the `copy` object at the top of `app.js` (`copy.fr` and `copy.en`). French text in `index.html` mirrors `copy.fr` so the page still reads correctly before JavaScript runs.
 - **Photographs** live in `assets/img/`. A replaced PNG also needs matching `.webp` and `.avif` files at the widths named in `index.html`, or the `<picture>` sources need updating together.
-- **Mentions légales.** Company name, address, SIRET, and the publication director stay `[À compléter]`. Replace those when the real details are known. Do not invent them. The three-year retention period is a proposal and is marked as to be confirmed.
+- **Mentions légales.** The publisher is CUISTOT CORPORATION (SASU), 15 rue des Halles, 75001 Paris, RCS Paris 898 618 368, SIRET 898 618 368 00010, EU VAT FR76898618368. The publication director is Annick Saragaglia. Trade messages are kept for three years after the last contact.
 
 Verified product facts used on the page: Alpi Vodka is a French vodka, distilled and bottled in the French Alps, 70 cl, 40% alc. vol. The Frosted and Golden editions are the same signature cuvée; only the bottle dress changes. Frosted is for supermarkets, retail, and wine merchants. Golden is for nightclubs, bars, and festive venues. The trade address is `contact@alpivodka.com`.

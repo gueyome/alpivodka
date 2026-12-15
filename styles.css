@@ -1106,14 +1106,6 @@ input:-webkit-autofill {
   color: var(--white);
 }
 
-.tbc {
-  display: inline-block;
-  border: 1px dashed rgba(255, 255, 255, 0.4);
-  padding: 0.08rem 0.45rem;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-}
-
 .legal .btn {
   margin-top: 1.3rem;
 }

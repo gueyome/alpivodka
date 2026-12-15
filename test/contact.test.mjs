@@ -114,6 +114,28 @@ test("contact rejects a foreign origin and answers HTML to a form post", async (
   assert.match(html, /email_off/);
 });
 
+test("function source paths are not passed through as static files", async () => {
+  let called = false;
+  const response = await redirect({
+    request: new Request("https://alpivodka.com/functions/api/contact.js"),
+    async next() {
+      called = true;
+      return new Response("source", { status: 200 });
+    }
+  });
+  assert.equal(called, false);
+  assert.equal(response.status, 404);
+
+  const api = await redirect({
+    request: new Request("https://alpivodka.com/api/contact"),
+    async next() {
+      return new Response("api", { status: 200 });
+    }
+  });
+  assert.equal(api.status, 200);
+  assert.equal(await api.text(), "api");
+});
+
 test("www requests redirect to the apex and keep the path and query", async () => {
   let called = false;
   const response = await redirect({
