@@ -262,3 +262,171 @@ test("www requests redirect to the apex and keep the path and query", async () =
   assert.equal(pass.status, 200);
   assert.equal(await pass.text(), "page");
 });
+
+const SITE_404 = "<!DOCTYPE html><title>404</title><p>Page introuvable.</p>";
+
+function assetEnv(fetch) {
+  return {
+    ASSETS: {
+      async fetch(input) {
+        return fetch(input);
+      }
+    }
+  };
+}
+
+async function invoke(url, options = {}) {
+  let nextCalled = false;
+  const assetCalls = [];
+  const env = options.env === undefined
+    ? assetEnv(async function (input) {
+      assetCalls.push(String(input));
+      return new Response(SITE_404, {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8" }
+      });
+    })
+    : options.env;
+  const response = await redirect({
+    request: new Request(url),
+    env,
+    async next() {
+      nextCalled = true;
+      return new Response("next-asset", { status: 200 });
+    }
+  });
+  return { response, nextCalled, assetCalls };
+}
+
+test("removed repository files 404 with no-store and do not call next", async () => {
+  const paths = [
+    "/README.md",
+    "/test/contact.test.mjs",
+    "/.assetsignore",
+    "/.gitignore",
+    "/.nojekyll",
+    "/scripts/prepare-deploy.sh",
+    "/test"
+  ];
+  for (const path of paths) {
+    const { response, nextCalled, assetCalls } = await invoke(`https://alpivodka.com${path}`);
+    assert.equal(nextCalled, false, path);
+    assert.equal(response.status, 404, path);
+    assert.equal(response.headers.get("cache-control"), "no-store", path);
+    assert.equal(response.headers.get("x-robots-tag"), null, path);
+    assert.equal(response.headers.get("content-type"), "text/html; charset=utf-8", path);
+    assert.equal(await response.text(), SITE_404, path);
+    assert.equal(assetCalls.length, 1, path);
+    assert.equal(assetCalls[0], `https://alpivodka.com/404.html`, path);
+  }
+});
+
+test("public pages and .well-known still call next", async () => {
+  const paths = [
+    "/",
+    "/index.html",
+    "/styles.css",
+    "/app.js",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/assets/img/og.jpg",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/apple-touch-icon.png",
+    "/.well-known/foo",
+    "/api/contact"
+  ];
+  for (const path of paths) {
+    const { response, nextCalled, assetCalls } = await invoke(`https://alpivodka.com${path}`);
+    assert.equal(nextCalled, true, path);
+    assert.equal(response.status, 200, path);
+    assert.equal(await response.text(), "next-asset", path);
+    assert.equal(response.headers.get("x-robots-tag"), null, path);
+    assert.equal(assetCalls.length, 0, path);
+  }
+});
+
+test("repository paths match case-insensitively and after percent-decoding", async () => {
+  const blocked = [
+    "/readme.md",
+    "/ReadMe.MD/",
+    "/%2Egitignore",
+    "/%2egitignore",
+    "/%2Eassetsignore",
+    "/%2Enojekyll",
+    "/TEST/contact.test.mjs",
+    "/TEST/",
+    "/Scripts/prepare-deploy.sh",
+    "/.GITHUB/workflows/pages.yml",
+    "/.wrangler/state",
+    "/package.json",
+    "/package-lock.json",
+    "/PACKAGE.JSON",
+    "/assets/.hidden",
+    "/%252Egitignore"
+  ];
+  for (const path of blocked) {
+    const { response, nextCalled } = await invoke(`https://alpivodka.com${path}`);
+    assert.equal(nextCalled, false, path);
+    assert.equal(response.status, 404, path);
+    assert.equal(response.headers.get("cache-control"), "no-store", path);
+  }
+
+  const allowed = ["/.well-known", "/.well-known/", "/.Well-Known/foo", "/%2Ewell-known/foo", "/docs/readme.md", "/vendor/package.json"];
+  for (const path of allowed) {
+    const { response, nextCalled } = await invoke(`https://alpivodka.com${path}`);
+    assert.equal(nextCalled, true, path);
+    assert.equal(response.status, 200, path);
+  }
+});
+
+test("repository 404 falls back when ASSETS is missing or fails", async () => {
+  const failing = [
+    {},
+    { ASSETS: { async fetch() { throw new Error("assets down"); } } },
+    { ASSETS: { async fetch() { return new Response("missing", { status: 404 }); } } }
+  ];
+  for (const env of failing) {
+    const { response, nextCalled } = await invoke("https://alpivodka.com/README.md", { env });
+    assert.equal(nextCalled, false);
+    assert.equal(response.status, 404);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.match(response.headers.get("content-type"), /text\/html/);
+    assert.match(await response.text(), /Page introuvable/);
+  }
+});
+
+test("preview hosts mark repository 404s noindex", async () => {
+  for (const host of ["main.alpivodka.pages.dev", "7a874a20.alpivodka.pages.dev"]) {
+    const { response, nextCalled } = await invoke(`https://${host}/README.md`);
+    assert.equal(nextCalled, false, host);
+    assert.equal(response.status, 404, host);
+    assert.equal(response.headers.get("cache-control"), "no-store", host);
+    assert.equal(response.headers.get("x-robots-tag"), "noindex", host);
+    assert.match(await response.text(), /Page introuvable/, host);
+  }
+
+  const gitignore = await invoke("https://main.alpivodka.pages.dev/.gitignore");
+  assert.equal(gitignore.nextCalled, false);
+  assert.equal(gitignore.response.status, 404);
+  assert.equal(gitignore.response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(gitignore.response.headers.get("cache-control"), "no-store");
+});
+
+test("www and pages.dev still redirect repository paths", async () => {
+  const www = await invoke("https://www.alpivodka.com/README.md?x=1");
+  assert.equal(www.nextCalled, false);
+  assert.equal(www.response.status, 301);
+  assert.equal(www.response.headers.get("location"), "https://alpivodka.com/README.md?x=1");
+
+  const pages = await invoke("https://alpivodka.pages.dev/.gitignore");
+  assert.equal(pages.nextCalled, false);
+  assert.equal(pages.response.status, 301);
+  assert.equal(pages.response.headers.get("location"), "https://alpivodka.com/.gitignore");
+
+  const preview = await invoke("https://main.alpivodka.pages.dev/styles.css");
+  assert.equal(preview.nextCalled, true);
+  assert.equal(preview.response.status, 200);
+  assert.equal(preview.response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(preview.response.headers.get("location"), null);
+});
