@@ -7,9 +7,9 @@
  *                    returns 503 { ok:false, error:"unconfigured" } and
  *                    the page shows the mailto fallback.
  *   CONTACT_TO       optional, default contact@alpivodka.com
- *                    Until a domain is verified in Resend, this must be
- *                    the email address of the Resend account.
- *   CONTACT_FROM     optional, default "Alpi Vodka <onboarding@resend.dev>"
+ *   CONTACT_FROM     optional, default "Alpi Vodka <formulaire@alpivodka.com>"
+ *                    The domain alpivodka.com must be verified in Resend.
+ *                    Reply-To is the visitor's email.
  *
  * A direct-upload deploy must include this functions/ directory.
  */
@@ -243,7 +243,7 @@ async function sendWithResend(env, lead) {
 
   const from = (typeof env.CONTACT_FROM === "string" && env.CONTACT_FROM.trim())
     ? env.CONTACT_FROM.trim()
-    : "Alpi Vodka <onboarding@resend.dev>";
+    : "Alpi Vodka <formulaire@alpivodka.com>";
   const to = (typeof env.CONTACT_TO === "string" && env.CONTACT_TO.trim())
     ? env.CONTACT_TO.trim()
     : EMAIL;

@@ -57,13 +57,12 @@ If `RESEND_API_KEY` is missing, the function returns HTTP 503 `{ "ok": false, "e
 2. In Resend, open **API Keys → Create API key**, permission **Sending access**. Copy the key (it starts with `re_`).
 3. In the Cloudflare dashboard, open **Workers & Pages → alpivodka → Settings → Environment variables**. Add these for **Production** (and Preview, if you use preview deployments). Mark the key encrypted.
    - `RESEND_API_KEY` = the key from step 2
-   - `CONTACT_TO` (optional) = `contact@alpivodka.com`. This is the default when the variable is unset. Until a domain is verified, it must be the Resend account email.
-   - `CONTACT_FROM` (optional) = `Alpi Vodka <onboarding@resend.dev>`. This is the default when the variable is unset.
-4. Redeploy so Pages picks up the variable. A direct upload has to include `functions/`.
+   - `CONTACT_TO` (optional) = `contact@alpivodka.com`. This is the default when the variable is unset.
+   - `CONTACT_FROM` (optional) = `Alpi Vodka <formulaire@alpivodka.com>`. This is the default when the variable is unset.
+4. In Resend, verify the domain `alpivodka.com` (the DNS records Resend shows). Mail is sent from `formulaire@alpivodka.com` only after that verification. `Reply-To` is the visitor's address.
+5. Redeploy so Pages picks up the variable. A direct upload has to include `functions/`.
 
-Until step 3 is done, nothing is emailed and every visitor gets the mailto fallback.
-
-No DNS change is required for delivery. On the free plan, without a verified domain, Resend only accepts mail **from** `onboarding@resend.dev` **to** the account's own address. This form only writes to the trade inbox, so that limit matches it. A From address on `alpivodka.com` is optional: add the domain in Resend and publish the DNS records it shows, then set `CONTACT_FROM` to something like `Alpi Vodka <contact@alpivodka.com>`. Skip that if the test sender is acceptable.
+Until the API key is set, nothing is emailed and every visitor gets the mailto fallback.
 
 Free quota (Resend): 100 emails per day and 3,000 per month.
 

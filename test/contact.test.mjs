@@ -83,6 +83,50 @@ test("contact returns 405, 400, 503 and a silent honeypot success", async () => 
   assert.equal((await honey.json()).ok, true);
 });
 
+test("Resend is called with the default from, to, and the visitor reply_to", async () => {
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async function (url, init) {
+    calls.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+  };
+  const request = function () {
+    return new Request("https://alpivodka.com/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(valid)
+    });
+  };
+  try {
+    const sent = await contact({
+      request: request(),
+      env: { RESEND_API_KEY: "re_test_key" }
+    });
+    assert.equal(sent.status, 200);
+    assert.equal((await sent.json()).ok, true);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, "https://api.resend.com/emails");
+    assert.equal(calls[0].body.from, "Alpi Vodka <formulaire@alpivodka.com>");
+    assert.deepEqual(calls[0].body.to, ["contact@alpivodka.com"]);
+    assert.equal(calls[0].body.reply_to, "ada@cave.example");
+
+    const overridden = await contact({
+      request: request(),
+      env: {
+        RESEND_API_KEY: "re_test_key",
+        CONTACT_FROM: "Alpi Vodka <desk@alpivodka.com>",
+        CONTACT_TO: "trade@alpivodka.com"
+      }
+    });
+    assert.equal(overridden.status, 200);
+    assert.equal(calls[1].body.from, "Alpi Vodka <desk@alpivodka.com>");
+    assert.deepEqual(calls[1].body.to, ["trade@alpivodka.com"]);
+    assert.equal(calls[1].body.reply_to, "ada@cave.example");
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
 test("contact rejects a foreign origin and answers HTML to a form post", async () => {
   const foreign = await contact({
     request: new Request("https://alpivodka.com/api/contact", {
