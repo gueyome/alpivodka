@@ -26,20 +26,19 @@ localStorage.removeItem("alpi-age")
 
 Language is stored under `alpi-lang` (`fr` or `en`).
 
-`node --test test/contact.test.mjs` checks the contact handler and the www redirect without sending email.
+`node --test test/contact.test.mjs` checks the contact handler, the www redirect, and the `alpivodka.pages.dev` redirect without sending email.
 
 ## Deploying to Cloudflare Pages
 
-There is no build command. Publish the repository root.
+Direct Upload (`wrangler pages deploy`) does not read `.assetsignore`. It only skips a fixed list: `_worker.js`, `_redirects`, `_headers`, `_routes.json`, `functions`, `**/.DS_Store`, `**/node_modules`, `**/.git`, and `.wrangler`. Uploading the repository root therefore publishes `README.md`, `test/`, `.gitignore`, `.assetsignore`, and `.nojekyll`.
 
-`wrangler pages deploy` already leaves `functions/` out of the static file list and uploads it only as the Functions bundle. `.assetsignore` repeats that exclusion for uploaders that honor it. `wrangler pages dev` serves the working tree, so `functions/_middleware.js` answers **404** for `/functions/*` and still runs `/api/contact`. A manual zip must still contain `functions/` or the form and the www redirect do not exist.
+`scripts/prepare-deploy.sh` writes `dist-pages/` (gitignored) with only the public files: `index.html`, `404.html`, `styles.css`, `app.js`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, and `assets/`. It does not copy `functions/`. Wrangler compiles Pages Functions from `functions/` in the current working directory (the repository root), not from the directory passed to `pages deploy`.
 
-A manual direct upload (dashboard zip or `wrangler pages deploy`) must include the whole root, in particular:
+```bash
+./scripts/prepare-deploy.sh && wrangler pages deploy dist-pages --project-name alpivodka --branch main
+```
 
-- `functions/` (the contact endpoint and the www redirect do not exist without it)
-- `404.html`, `robots.txt`, `sitemap.xml`
-- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`
-- `assets/` (photographs, WebP, AVIF, and the self-hosted fonts)
+`.assetsignore` lists the same non-public paths for uploaders that honor it. `wrangler pages dev` serves the working tree, so `functions/_middleware.js` answers **404** for `/functions/*` and still runs `/api/contact`. A dashboard zip has to contain `functions/` next to those public files, or the form and the host redirects do not exist. Do not put `README.md`, `test/`, or `scripts/` in that zip.
 
 The previous production zip left out `favicon.svg`, so `/favicon.svg` and `/favicon.ico` answered with the homepage HTML.
 
@@ -60,17 +59,19 @@ If `RESEND_API_KEY` is missing, the function returns HTTP 503 `{ "ok": false, "e
    - `CONTACT_TO` (optional) = `contact@alpivodka.com`. This is the default when the variable is unset.
    - `CONTACT_FROM` (optional) = `Alpi Vodka <formulaire@alpivodka.com>`. This is the default when the variable is unset.
 4. In Resend, verify the domain `alpivodka.com` (the DNS records Resend shows). Mail is sent from `formulaire@alpivodka.com` only after that verification. `Reply-To` is the visitor's address.
-5. Redeploy so Pages picks up the variable. A direct upload has to include `functions/`.
+5. Redeploy with the command above so Pages picks up the variable. Wrangler compiles `functions/` from the repository root.
 
 Until the API key is set, nothing is emailed and every visitor gets the mailto fallback.
 
 Free quota (Resend): 100 emails per day and 3,000 per month.
 
-## www → apex
+## www and pages.dev → apex
 
 Cloudflare Pages `_redirects` cannot redirect one hostname to another (the docs mark domain-level redirects as unsupported). Do not add a fake `_redirects` line for this.
 
 `functions/_middleware.js` answers **301** from `https://www.alpivodka.com/{path}?{query}` to `https://alpivodka.com/{path}?{query}` when the request is served by this Pages project. That only happens if `www.alpivodka.com` is already a custom domain on the project. The file is not a substitute for DNS.
+
+The same **301** applies to the exact host `https://alpivodka.pages.dev/{path}?{query}`. Preview hostnames such as `7a874a20.alpivodka.pages.dev` and `main.alpivodka.pages.dev` are not redirected. Their responses include `X-Robots-Tag: noindex`.
 
 If www never reaches this project, add a Redirect Rule on the zone instead:
 

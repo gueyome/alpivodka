@@ -1,13 +1,31 @@
 /**
- * Hostname redirect for the Pages project.
+ * Hostname redirects for the Pages project.
  * Cloudflare Pages `_redirects` cannot match on hostname (domain-level
- * redirects are unsupported). When www.alpivodka.com is served by this
- * project, send it to the apex. If www never reaches Pages, this file
- * does not run — use a zone Redirect Rule instead (see the README).
+ * redirects are unsupported). www.alpivodka.com and the exact project host
+ * alpivodka.pages.dev go to the apex, path and query kept. Preview hosts
+ * (*.alpivodka.pages.dev, such as main. or a deployment hash) are not
+ * redirected; they are marked noindex. If www never reaches Pages, this
+ * file does not run for that host — use a zone Redirect Rule instead
+ * (see the README).
  */
+function isPreviewHost(hostname) {
+  return hostname.endsWith(".alpivodka.pages.dev");
+}
+
+function withNoindex(response) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  if (url.hostname === "www.alpivodka.com") {
+  const preview = isPreviewHost(url.hostname);
+  if (url.hostname === "www.alpivodka.com" || url.hostname === "alpivodka.pages.dev") {
     url.hostname = "alpivodka.com";
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
@@ -15,7 +33,9 @@ export async function onRequest(context) {
   // pages dev serves the project directory, so /functions/*.js would otherwise
   // be a public static file. The compiled routes stay at /api/contact.
   if (url.pathname === "/functions" || url.pathname.startsWith("/functions/")) {
-    return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+    const missing = new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+    return preview ? withNoindex(missing) : missing;
   }
-  return context.next();
+  const response = await context.next();
+  return preview ? withNoindex(response) : response;
 }
