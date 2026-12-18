@@ -26,7 +26,7 @@ localStorage.removeItem("alpi-age")
 
 Language is stored under `alpi-lang` (`fr` or `en`).
 
-`node --test test/contact.test.mjs` checks the contact handler, the www redirect, and the `alpivodka.pages.dev` redirect without sending email.
+`node --test test/*.test.mjs` checks the contact handler, the www redirect, the `alpivodka.pages.dev` redirect, the bilingual génépi copy, and that `scripts/prepare-deploy.sh` still writes a public tree. None of these tests send email.
 
 ## Deploying to Cloudflare Pages
 
@@ -96,4 +96,4 @@ Unknown URLs use `404.html` (HTTP 404) instead of the homepage. Its CSS is inlin
 - **Photographs** live in `assets/img/`. A replaced PNG also needs matching `.webp` and `.avif` files at the widths named in `index.html`, or the `<picture>` sources need updating together.
 - **Mentions légales.** The publisher is CUISTOT CORPORATION (SASU), 15 rue des Halles, 75001 Paris, RCS Paris 898 618 368, SIRET 898 618 368 00010, EU VAT FR76898618368. The publication director is Annick Saragaglia. Trade messages are kept for three years after the last contact.
 
-Verified product facts used on the page: Alpi Vodka is a French vodka, distilled and bottled in the French Alps, 70 cl, 40% alc. vol. The Frosted and Golden editions are the same signature cuvée; only the bottle dress changes. Frosted is for supermarkets, retail, and wine merchants. Golden is for nightclubs, bars, and festive venues. The trade address is `contact@alpivodka.com`.
+Verified product facts used on the page: Alpi Vodka is a French vodka, distilled and bottled in the French Alps, with its sprig of génépi, 70 cl, 40% alc. vol. The Frosted and Golden editions are the same signature cuvée; only the bottle dress changes. Frosted is for supermarkets, retail, and wine merchants. Golden is for nightclubs, bars, and festive venues. The trade address is `contact@alpivodka.com`.
