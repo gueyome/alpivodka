@@ -557,9 +557,8 @@ html.js .hero__content {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 8% 40%;
-  transform: scale(1.28);
-  transform-origin: 12% center;
+  /* Bottle sits on the right of the 16:9 frame. Portrait cover crops keep it in view. */
+  object-position: 88% 42%;
 }
 
 .pillar-air__shade {
@@ -1246,6 +1245,10 @@ html.js .reveal.is-in {
     background:
       linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.35) 62%, rgba(0, 0, 0, 0.88) 100%),
       linear-gradient(90deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.28) 46%, rgba(0, 0, 0, 0.05) 100%);
+  }
+
+  .pillar-air img {
+    object-position: center 46%;
   }
 
   .pillar-split--earth {
