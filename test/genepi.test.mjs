@@ -151,6 +151,19 @@ test("prepare-deploy.sh still builds a public tree with the génépi page", asyn
       assert.equal(fs.existsSync(path.join(dest, file)), true, file);
     }
     assert.equal(fs.existsSync(path.join(dest, "assets")), true);
+    for (const name of [
+      "air-alpes.jpg",
+      "air-alpes-640.avif",
+      "air-alpes-640.webp",
+      "air-alpes-960.avif",
+      "air-alpes-960.webp",
+      "air-alpes-1280.avif",
+      "air-alpes-1280.webp",
+      "hero-alpes.png",
+      "hero-alpes-1280.avif"
+    ]) {
+      assert.equal(fs.existsSync(path.join(dest, "assets/img", name)), true, name);
+    }
     for (const absent of ["functions", "scripts", "test", "README.md", ".git"]) {
       assert.equal(fs.existsSync(path.join(dest, absent)), false, absent);
     }
